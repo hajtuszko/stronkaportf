@@ -774,14 +774,28 @@ class Component extends DCLogic {
           ] }
         ],
         link: '', linkLabel: '' },
-      { title: 'Dungeon Generator', platform: 'Web · JavaScript', status: 'Live demo',
-        media: '[ live demo · 16:10 ]', image: './assets/dungeon-generator.jpg',
-        mediaAlt: 'Dungeon Generator: a generated layout of rooms and corridors with its 100/100 score breakdown',
-        pitch: 'A seeded layout generator with rooms, loops and a scoring pass. Every candidate is scored on loops, dead ends, straights and room variety, and its core now runs inside Axis Interior.',
-        problem: 'Procedural layouts tend to be either trees full of dead ends or noise without structure.',
-        solution: 'Places rooms, carves corridors, adds doors, loops and widenings, then scores every candidate: loops and dead ends per room, the longest straight, junctions, room variety.',
-        result: 'Its core now runs inside Axis Interior, matched tile by tile with the original across eight test seeds.',
-        link: LINKS.dungeon, linkLabel: 'Open the demo' }
+      { title: 'Axis Cobweb', slug: 'axis-cobweb', platform: 'Unreal Engine 5.6 · C++ · editor plugin', status: 'In development',
+        media: '[ demo video · copy of our production project ]', video: './assets/axis-cobweb.mp4', poster: './assets/axis-cobweb-poster.jpg',
+        mediaAlt: 'Axis Cobweb demo in a dark manor room lit by a cold window, a sconce and small oil lamps: a click on a table lamp, a bookshelf and a grandfather clock grows a dusty web on each, then an empty Axis Interior room is dressed in one pass (19 webs), shown before and after with a slider in a corner and across the room, ending on a close-up of a corner web',
+        pitch: 'An Unreal Engine 5.6 editor mode that dresses an old, dusty manor with cobwebs and no spiders. Click an object and a web grows on it, or dress a whole Axis Interior room in one pass.',
+        problem: 'Cobweb cards placed by hand look flat and repeat, and dressing a whole house corner by corner is slow. Most cobweb packs also come with spiders and nests, which do not fit an abandoned home.',
+        solution: 'Strands are strung between the real surfaces of the level, sag and snap, and their sheets are drawn with dust from a shared texture library. Each web is baked into a plain Static Mesh, so the plugin is not needed in the game. When Axis Interior is in the project, the tool reads its rooms and corridors and proposes where webs belong.',
+        result: 'In a copy of our production project, a web on a clicked object takes 1.3 to 2 s once the library is loaded (the first click takes about 11 s), and one pass over a whole room places 19 webs in about 11 s. The same seed always gives the same webs.',
+        chapters: [{ label: 'Click objects', t: 0 }, { label: 'A whole room', t: 8 }],
+        details: [
+          { head: 'Grow', points: [
+            'Strands run between corners, cornices, shelves and lamps; they sag, snap, and pieces with nothing to hold on to are dropped.',
+            'Sites are scored by how deep the nook is, its size and how visible it is from the open side; scraps, garlands and hanging threads go where dust would collect.',
+            'Click one object, or let the tool propose sites for a room or a corridor stretch and place them in one undoable step.'
+          ] },
+          { head: 'Look', points: [
+            'A shared library of 41 dusty patterns: 32 on two 2K sheets and 9 large ones on a 4K sheet for corner webs; patterns are fitted so they are not stretched below a set texel density.',
+            'Besides threads and dust, the sheets store the distance to each thread edge, so strands stay crisp up close.',
+            'A subsurface material lets webs glow when a lamp or a window is behind them.',
+            'Headless tests in the editor, plus a fuzzed test harness for the core that runs without the engine.'
+          ] }
+        ],
+        link: '', linkLabel: '' }
     ].map((p, i) => ({ ...p, id: i, num: String(i + 1).padStart(2, '0'),
       slug: p.slug || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
       hasVideo: !!p.video, hasImage: !p.video && !!p.image, noMedia: !p.video && !p.image,
