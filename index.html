@@ -775,12 +775,12 @@ class Component extends DCLogic {
         ],
         link: '', linkLabel: '' },
       { title: 'Axis Cobweb', slug: 'axis-cobweb', platform: 'Unreal Engine 5.6 · C++ · editor plugin', status: 'In development',
-        media: '[ demo video · copy of our production project ]', video: './assets/axis-cobweb.mp4', poster: './assets/axis-cobweb-poster.jpg',
-        mediaAlt: 'Axis Cobweb demo in a dark manor room lit by a cold window, a sconce and small oil lamps: a click on a table lamp, a bookshelf and a grandfather clock grows a dusty web on each, then an empty Axis Interior room is dressed in one pass (19 webs), shown before and after with a slider in a corner and across the room, ending on a close-up of a corner web',
+        media: '[ demo video · copy of our production project ]', video: './assets/axis-cobweb-room6.mp4', poster: './assets/axis-cobweb-room6-poster.jpg',
+        mediaAlt: 'Axis Cobweb demo in a dark bedroom of our horror game, overgrown with roots: a click on an armchair wrapped in roots, on the roots and on a tall clock grows a dusty web on each, then the empty room is dressed in one pass (19 webs), shown before and after with a slider across the room and closer to a bed lifted by roots, ending on the webs against the cold window light',
         pitch: 'An Unreal Engine 5.6 editor mode that dresses an old, dusty manor with cobwebs and no spiders. Click an object and a web grows on it, or dress a whole Axis Interior room in one pass.',
         problem: 'Cobweb cards placed by hand look flat and repeat, and dressing a whole house corner by corner is slow. Most cobweb packs also come with spiders and nests, which do not fit an abandoned home.',
         solution: 'Strands are strung between the real surfaces of the level, sag and snap, and their sheets are drawn with dust from a shared texture library. Each web is baked into a plain Static Mesh, so the plugin is not needed in the game. When Axis Interior is in the project, the tool reads its rooms and corridors and proposes where webs belong.',
-        result: 'In a copy of our production project, a web on a clicked object takes 1.3 to 2 s once the library is loaded (the first click takes about 11 s), and one pass over a whole room places 19 webs in about 11 s. The same seed always gives the same webs.',
+        result: 'In a copy of our production project, a web on a clicked object takes about 3 s, and one pass over a whole room places 19 webs in about 40 s. The same seed always gives the same webs.',
         chapters: [{ label: 'Click objects', t: 0 }, { label: 'A whole room', t: 8 }],
         details: [
           { head: 'Grow', points: [
