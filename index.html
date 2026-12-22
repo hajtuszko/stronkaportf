@@ -743,25 +743,34 @@ class Component extends DCLogic {
         solution: 'Reads the seams from the material maps (AO, cavity, roughness, normal) and cuts the plane into real planks (in rows or herringbone), tiles, bricks or stones with UVs preserved. Then a terrain mesh or a scenario tears them: moisture bulge, collapse into a hole, blast crater. Details add splinters, cracks, nails and burn or rot; effects cover cracking ice and peeling carpet.',
         result: 'Game-ready output: UVs kept, no n-gons, extra loops only where a piece actually bends. Live preview, and the tearing can be baked to shape keys.',
         link: LINKS.rupture, linkLabel: 'View on GitHub' },
-      { title: 'TrimKit', platform: 'Windows · Python · Blender · Substance Painter · UE5', status: 'In development',
-        media: '[ demo · 16:10 ]', video: './assets/trimkit.mp4', poster: './assets/trimkit-poster.jpg',
-        mediaAlt: 'TrimKit demo: the logo, a sci-fi wall module modelled to strip heights, its faces shown in strip ID colours, the module rendered from one 4K trim sheet, a bolt panel strip resized from 25 to 37.5 cm with the UVs following, and the sheet editor',
-        pitch: 'A trim sheet IDE for environment artists: one sheet layout drives the kit’s UVs, bakes and textures. Change a strip’s height and every module’s UVs follow.',
-        problem: 'Once a trim-based kit is unwrapped, making one panel taller can mean re-laying UVs on hundreds of modules, so layouts get frozen early, often before you know which trims the kit needs. And no tool holds one description of the sheet that everything else is derived from.',
-        solution: 'The sheet layout, authored in centimetres with texel density and a mip-safe grid, is the single source of truth. Every face of a module remembers which strip it sits on and where along it, so UVs are an output, not manual work.',
-        result: 'When the layout changes, UVs are recomputed by themselves, even in kit files that aren’t open, and textures refresh only where a strip actually changed. The prototype works end to end on a demo project, from layout through bakes to the Unreal import.',
+      { title: 'Axis Ivy', slug: 'axis-ivy', platform: 'Unreal Engine 5.6 · C++ · editor + runtime modules', status: 'In development',
+        media: '[ demo video · Axis Ivy ]', video: './assets/axis-ivy.mp4', poster: './assets/axis-ivy-poster.jpg',
+        mediaAlt: 'Axis Ivy demo in Unreal Engine 5.6: roots growing over the floating bed, furniture and ceiling of a horror-game room, then in a clay studio: a root placed in front of a cabinet grows ivy up the wall and over the cabinet, thick roots climb from a crate to a table, a shelf and a ceiling beam, a close-up of roots draped over each other, and leaves and tendrils growing on stems that stay locked',
+        pitch: 'An Unreal Engine 5.6 plugin that grows ivy, vines and roots over any geometry in a level. Place a root and the plant climbs walls, furniture and ceilings; give it goals and the roots reach for them one after another.',
+        problem: 'Placing climbing plants by hand is slow and looks repetitive, and the generator we used kept its branches as editor-only previews that never reached the game.',
+        solution: 'A C++ growth core that reads the real triangles of the scene: shoots cling only to the front face of a surface, ride over older shoots instead of through them, and follow chains of goals. Stems are baked into static meshes for the game, leaves and tendrils grow on top of them, and the same seed always gives the same plant.',
+        result: 'Thick roots reach all four goals in order, in the demo studio and in a production room. In that room, with the stems locked, 2,121 leaves and 1,408 tendrils regrow in 4.9 s without rebuilding the stems. The growth core also runs outside the engine, in a test harness with fuzzing and sanitizers.',
+        chapters: [{ label: 'A grown room', t: 0 }, { label: 'Place a root', t: 6 }, { label: 'Roots seek goals', t: 12 }, { label: 'Surface and crossings', t: 18 }, { label: 'Leaves and tendrils', t: 23 }],
         details: [
-          { head: 'Works today (prototype)', points: [
-            'Sheet editor in centimetres, snapping to the mip grid, with revisions and a live preview in Blender.',
-            'Trim application on meshes: face loops, rectangles, auto-fit, a pie menu in Blender, decals and unique patches.',
-            'Bake and texturing loop: high/low strips generated from the layout, baking in Cycles or Painter, PBR preview.',
-            '51 pre-export checks with BC compression and mip-bleed inspection; export for UE5 and Unity with channel packing.'
+          { head: 'Grow', points: [
+            'Place a root actor anywhere in the level; the plant climbs walls, furniture and ceilings and reaches across gaps when the next surface is close enough.',
+            'Shoots cling only to the front face of a surface: in our production room, the share of shoots behind a surface fell from 21.5% to 2.3%.',
+            'Where shoots cross, the younger one rides over the older, capped at three layers so they do not pile up into clumps.',
+            'Ivy, vine and roots presets, density by height, stems thicker toward the root, and UVs fitted to each stem so the bark does not stretch.'
           ] },
-          { head: 'In development', points: [
-            'A standalone app with its own modeling engine built around trims; Blender and Painter become optional connectors.',
-            'The sheet in 3D, high-poly modeling sized to the strip, and GPU baking re-run only for the strip you changed.',
-            'Groundwork: 76 algorithm write-ups, and a first viewport test drawing 200k faces in about 0.3 ms per frame on an RTX 4080.',
-            'TrimKit is a working title.'
+          { head: 'Roots and goals', points: [
+            'A list of target actors: the roots reach for them in order, such as a bed, a chair, a clock and the ceiling, and wind around each one.',
+            'Wrap only the listed objects, or anything the roots run into on the way; the number of loops per object is one slider.'
+          ] },
+          { head: 'Leaves and tendrils', points: [
+            'Lock the stems, then grow leaves and tendrils on top: the stems keep their shape and only the foliage is rebuilt.',
+            'Leaves are instanced cards from any atlas, here a Megascans grape vine with translucency for backlit leaves.',
+            'Tendrils coil, hook onto edges and fork, in a mesh of their own.'
+          ] },
+          { head: 'Pipeline', points: [
+            'Growth runs in the editor only; the game gets static meshes and instanced leaves.',
+            'Settings live in preset data assets; about 16,000 lines of C++ in a runtime and an editor module.',
+            'Every change is compared against recorded baseline scenes, which must come out identical at default settings.'
           ] }
         ],
         link: '', linkLabel: '' },
